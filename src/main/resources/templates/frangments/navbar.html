@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+</head>
+<body>
+    <div th:fragment="navbar">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <a href="/">YouTube Tools</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link">SEO Tags</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/thumbnail" class="nav-link">Thumbnail Generator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/videodetail" class="nav-link">Video Detail</a>
+                </li>
+                <li class="themetoggle">
+                    <button id="theme-toggle"><i class="fi fi-sr-night-mode"></i></button>
+                </li>
+            </ul>
+        </nav>
+        <script>
+const toggleBtn = document.querySelector('.fi.fi-sr-night-mode');
+const body = document.body;
+
+// set initial mode
+body.classList.add('light-mode');
+
+toggleBtn.addEventListener('click', () => {
+  body.classList.toggle('dark-mode');
+  body.classList.toggle('light-mode');
+});
+        </script>
+    </div>
+</body>
+
+</html>

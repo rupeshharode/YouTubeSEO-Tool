@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Thumbnail Generator</title>
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/thumbnails.css}">
+</head>
+<body class="dark-mode">
+
+  <!-- Navbar include -->
+  <div th:replace="frangments/navbar :: navbar"></div>
+
+  <main class="container">
+    <section class="tool-header">
+      <h2>YouTube Thumbnail Generator</h2>
+      <p>
+        Enter a YouTube video URL to fetch and display Thumbnails from the video, allowing you to choose and download the best one for your content.
+      </p>
+    </section>
+
+    <section class="tool-body">
+      <form action="/getthumbnail" method="get" class="thumbnail-form">
+        <label for="videoUrl">YouTube Video URL</label>
+        <input type="text" id="videoUrl" name="videoUrl" placeholder="Paste the URL of your YouTube video" required>
+        <button type="submit" id="generateThumbnailBtn">+ Generate Thumbnail</button>
+      </form>
+
+      <div class="message-container">
+        <p class="error-message" th:if="${error}" th:text="${error}"></p>
+      </div>
+    </section>
+
+    <!-- Results section -->
+    <section id="thumbnailResults" class="results">
+      <div th:if="${thumbnailresult}">
+        <h3>Generated Thumbnail</h3>
+        <img th:src="${thumbnailresult}" alt="Generated thumbnail">
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

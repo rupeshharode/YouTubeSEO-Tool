@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Video Detail</title>
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/videodetail.css}">
+</head>
+<body class="dark-mode">
+
+  <!-- Navbar placeholder -->
+  <div th:replace="frangments/navbar :: navbar"></div>
+
+  <main class="container">
+    <section class="tool-header">
+      <h2>YouTube Video Detail</h2>
+      <p>
+        Enter a YouTube video URL to fetch and display details such as title, description, channel, and published date.
+      </p>
+    </section>
+
+    <!-- Input Form Section -->
+    <section class="tool-body">
+      <form method="get" action="/getvideodetails" class="input-form">
+        <label for="videoUrl">YouTube Video URL</label>
+        <input 
+          type="text" 
+          id="videoUrl" 
+          name="videoUrl" 
+          placeholder="e.g., https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          required>
+        <button type="submit">+ Get Video Details</button>
+      </form>
+    </section>
+
+    <!-- Error Messages -->
+    <div th:if="${error}" class="error-message">
+      <p th:text="${error}"></p>
+    </div>
+
+    <!-- Video Details Card -->
+    <section th:if="${video}" class="results">
+      <div class="video-card">
+        <!-- Thumbnail -->
+        <div class="thumbnail-container">
+          <img th:src="${video.thumbnailUrl}" alt="Video Thumbnail" class="video-thumbnail">
+        </div>
+        
+        <!-- Video Information -->
+        <div class="video-info">
+          <h3 class="video-title" th:text="${video.title}"></h3>
+          
+          <div class="video-meta">
+            <div class="meta-item">
+              <span class="label">Channel:</span>
+              <span class="value" th:text="${video.channelTitle}"></span>
+            </div>
+            
+            <div class="meta-item" th:if="${video.publishedAt}">
+              <span class="label">Published:</span>
+              <span class="value" th:text="${video.publishedAt}"></span>
+            </div>
+            
+            <div class="meta-item">
+              <span class="label">Video ID:</span>
+              <span class="value video-id" th:text="${video.id}"></span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="video-description">
+            <h4>Description</h4>
+            <p th:text="${video.description}"></p>
+          </div>
+          
+          <!-- Embed Code -->
+          <div class="embed-section">
+            <h4>Embed Code</h4>
+            <textarea id="embedCode" class="embed-code" readonly th:attr="data-video-id=${video.id}"></textarea>
+            <button class="copy-btn" onclick="copyEmbedCode()">Copy Embed Code</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section th:if="${video == null and error == null}" class="results">
+      <div class="empty-state">
+        <p>Enter a YouTube video URL above to see video details</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const embedTextarea = document.getElementById('embedCode');
+      if (embedTextarea && embedTextarea.dataset.videoId) {
+        embedTextarea.textContent = `<iframe width="560" height="315" src="https://www.youtube.com/embed/${embedTextarea.dataset.videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+    });
+
+    function copyEmbedCode() {
+      const textarea = document.getElementById('embedCode');
+      textarea.select();
+      document.execCommand('copy');
+      alert('Embed code copied to clipboard!');
+    }
+  </script>
+
+</body>
+</html>

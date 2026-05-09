@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube SEO Tag Generator</title>
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  
+</head>
+<body class="dark-mode">
+
+  <!-- Navbar placeholder -->
+  <div th:replace="frangments/navbar :: navbar"></div>
+
+  <main class="container">
+    <section class="tool-header">
+      <h2>YouTube SEO Tag Generator</h2>
+      <p>
+        Enter a YouTube video title to find and extract SEO tags from similar videos to optimize your content.
+      </p>
+    </section>
+ <form id="videoForm" action="/generatetags" method="post">
+     <section class="tool-body">
+      <label for="videoTitle">YouTube Video Title</label>
+      <input type="text" id="videoTitle" name="videoTitle" placeholder="Enter the title of your YouTube video">
+      <button type="submit" id="generateBtn">+ Generate SEO Tags</button>
+      <div class="message-container">
+        <p class="error-message" th:if="${error}" th:text="${error}"></p>
+      </div>
+    </section>
+    </form>
+     <!-- Results section -->
+    <section id="tagsResults" class="results">
+  <div th:if="${tagsresult}">
+    <h3>Generated SEO Tags</h3>
+    <ul id="tagsList">
+      <li th:each="tag : ${tagsresult}" th:text="'#' + ${tag}"></li>
+    </ul>
+    <button type="button" id="copyTagsBtn">📋 Copy All Tags</button>
+  </div>
+</section>
+
+      <div id="primaryVideoDetails" th:if="${primaryVideo}">
+        <h3>Primary Video Details</h3>
+        <p><strong>Title:</strong> <span th:text="${primaryVideo.title}"></span></p>
+        <p><strong>Description:</strong> <span th:text="${primaryVideo.description}"></span></p>
+        <p><strong>Channel:</strong> <span th:text="${primaryVideo.channelTitle}"></span></p>
+        <p><strong>Published:</strong> <span th:text="${primaryVideo.publishedAt}"></span></p>
+        <img th:if="${primaryVideo.thumbnailUrl}" th:src="${primaryVideo.thumbnailUrl}" alt="Thumbnail" style="max-width: 200px;">
+      </div>
+      <div id="relatedVideos" th:if="${relatedVideos}">
+        <h3>Related Videos</h3>
+        <ul>
+          <li th:each="video : ${relatedVideos}">
+            <p><strong>Title:</strong> <span th:text="${video.title}"></span></p>
+            <p><strong>Channel:</strong> <span th:text="${video.channelTitle}"></span></p>
+            <img th:if="${video.thumbnailUrl}" th:src="${video.thumbnailUrl}" alt="Thumbnail" style="max-width: 100px;">
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const copyBtn = document.getElementById("copyTagsBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function() {
+        const tags = Array.from(document.querySelectorAll("#tagsList li"))
+                          .map(li => li.textContent)
+                          .join(" ");
+        navigator.clipboard.writeText(tags).then(() => {
+          alert("Tags copied to clipboard!");
+        }).catch(err => {
+          console.error("Failed to copy tags: ", err);
+        });
+      });
+    }
+  });
+</script>
+
+
+</body>
+</html>
